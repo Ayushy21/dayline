@@ -5,17 +5,19 @@ import { navigation, topBar, home, brief, appPage, detail, square } from "./view
 const $ = id => document.getElementById(id);
 const dialog = $("dialog");
 const smallScreen = matchMedia("(max-width: 930px)");
-const state = { role: "lead", states: {}, checked: [], example: "today" };
+const roleFromUrl = () => new URLSearchParams(location.search).get("role") === "editor" ? "editor" : "lead";
+const state = { role: roleFromUrl(), states: {}, checked: [], example: "today" };
 try {
   const saved = JSON.parse(localStorage.getItem("dayline"));
-  if (saved && ["lead", "editor"].includes(saved.role) && Array.isArray(saved.checked)) {
-    Object.assign(state, { role: saved.role, states: saved.states || {}, checked: saved.checked });
+  if (saved && Array.isArray(saved.checked)) {
+    state.checked = saved.checked;
+    state.states = Object.fromEntries(Object.entries(saved.states || {}).filter(([, value]) => value === "done"));
   }
 } catch { /* Use in-memory state when storage is unavailable. */ }
 
 function save() {
-  const { role, states, checked } = state;
-  try { localStorage.setItem("dayline", JSON.stringify({ role, states, checked })) } catch {}
+  const { states, checked } = state;
+  try { localStorage.setItem("dayline", JSON.stringify({ states, checked })) } catch {}
 }
 
 let timer;
@@ -48,7 +50,7 @@ function renderMain() {
   }
 }
 
-function menu(open) {
+function menu(open, restoreFocus = true) {
   $("rail").classList.toggle("open", open);
   $("rail").inert = smallScreen.matches && !open;
   $("page").inert = open;
@@ -56,10 +58,11 @@ function menu(open) {
   const trigger = document.querySelector("[data-menu]");
   trigger.ariaExpanded = open;
   if (open) document.querySelector("[data-close-nav]").focus();
-  else if (smallScreen.matches) trigger.focus({ preventScroll: true });
+  else if (smallScreen.matches && restoreFocus) trigger.focus({ preventScroll: true });
 }
 
 function navigate() {
+  state.role = roleFromUrl();
   update();
   resetFilters();
   const [route, id] = location.hash.slice(1).split("/");
@@ -74,7 +77,7 @@ function navigate() {
   if (dialog.open) dialog.close();
   $("rail").innerHTML = navigation(state);
   $("top").innerHTML = topBar(state);
-  menu(false);
+  menu(false, false);
   renderMain();
   window.scrollTo(0, 0);
   $("main").focus({ preventScroll: true });
@@ -180,8 +183,10 @@ document.addEventListener("click", event => {
 
 document.addEventListener("change", ({ target }) => {
   if (target.id === "role") {
-    state.role = target.value;
-    save();
+    const url = new URL(location.href);
+    if (target.value === "lead") url.searchParams.delete("role");
+    else url.searchParams.set("role", "editor");
+    history.replaceState(null, "", url);
     navigate();
     notice(roles[state.role].title + " view · " + state.allowed.length + " apps");
   } else if (target.id === "filter") {
@@ -209,6 +214,6 @@ document.addEventListener("keydown", event => {
     if (!dialog.open && $("scrim").hidden) openSearch();
   }
 });
-smallScreen.onchange = () => menu(false);
-window.addEventListener("hashchange", navigate);
+smallScreen.onchange = () => menu(false, false);
+window.addEventListener("popstate", navigate);
 navigate();

@@ -41,7 +41,7 @@ export const work = [
   },
   {
     id: "balance", app: "finance", client: "north", title: "Confirm payment for invoice #1042",
-    state: "client", due: "10:30 AM", owner: "Maya Chen",
+    state: "client", due: "10:30 AM", owner: "James Liu",
     note: "The $4,800 production balance was due on May 8. James has the invoice and is checking with accounts payable.",
     ask: "Ask James for a payment date for #1042.",
   },
