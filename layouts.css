@@ -1,0 +1,247 @@
+/* Shared workspace frame */
+:root { --rail: 226px; --gutter: clamp(24px, 3vw, 56px); --max: 1410px }
+#rail {
+  position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 3;
+  display: flex; flex-direction: column; background: var(--paper);
+  border-right: 1px solid var(--line); padding: 0 16px; overflow-y: auto;
+}
+.wordmark, .wordmark a, #rail nav a, .rail-bottom a, .profile,
+#top, .crumb, .role-picker, .search-open, .page-heading, .page-heading h1,
+.page-heading > span, .call-label, .call-heading, .call-heading h2, .call small,
+.section-head, .contact, .directory h2, .directory small, .dialog-head, .actions, dd, #matches a {
+  display: flex; align-items: center;
+}
+.wordmark { height: 76px; padding-left: 10px; flex: none; justify-content: space-between }
+.wordmark a { gap: 10px; font-weight: 740; font-size: 23px; letter-spacing: -.055em }
+#rail nav { padding-block: var(--s16) var(--s24) }
+#rail nav a, .rail-bottom a {
+  min-height: 43px; gap: 12px; font-weight: 510; padding: 0 13px; margin-block: 3px;
+  border-radius: 9px; color: #455169;
+}
+#rail a:not(.wordmark a):hover { background: var(--canvas) }
+#rail a[aria-current="page"] { color: var(--blue); font-weight: 610; background: var(--soft) }
+#rail .app-icon { width: 23px; height: 23px; border-radius: 7px; margin-inline: -2px }
+#rail .app-icon .icon { width: 15px; height: 15px; stroke-width: 2.15 }
+#rail nav h2 {
+  color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin: 29px 13px 9px;
+}
+.rail-bottom { margin-top: auto }
+.rail-bottom a { font-size: var(--label) }
+.profile { gap: 11px; padding: 20px 8px; margin-top: 14px; border-top: 1px solid var(--line); font-weight: 610 }
+.avatar {
+  display: grid; place-items: center; width: 36px; height: 36px; background: #d9e6ff;
+  color: #264ab2; border-radius: 50%; font-weight: 630; font-size: var(--label);
+}
+#page { margin-left: var(--rail) }
+#top { background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 var(--gutter); height: 68px; gap: var(--s24) }
+[data-menu], [data-close-nav] { display: none }
+.crumb { gap: 10px; font-weight: 580; white-space: nowrap }
+.crumb .icon, .crumb a { color: var(--muted) }
+.search-open {
+  border: 1px solid var(--line); border-radius: 9px; padding: 0 10px 0 12px; height: 37px;
+  background: var(--canvas); font-size: var(--label); color: var(--muted); width: clamp(232px, 21vw, 310px);
+  gap: 9px; margin-left: auto;
+}
+.search-open:hover { border-color: #b6c4da }
+.search-open .icon { width: 16px }
+kbd { font: 500 11px/1.5 Inter,sans-serif; margin-left: auto; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); padding: 1px 5px }
+.role-picker { color: var(--muted); font-size: var(--label); gap: 10px }
+label.btn { position: relative; color: var(--ink); min-height: 37px; padding-inline: 11px }
+label.btn:focus-within { outline: 3px solid #78a4ff }
+label.btn select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+label.btn .icon:last-of-type { width: 14px; margin-left: 2px }
+main { max-width: calc(var(--max) + 2 * var(--gutter)); margin: auto; padding: 29px var(--gutter) 56px }
+.page-heading { justify-content: space-between; gap: var(--s12); margin-bottom: 22px }
+.page-heading h1 { gap: 12px }
+.page-heading .brand { width: 31px; height: 31px }
+.page-heading > span { gap: 8px; color: var(--muted); font-size: var(--label) }
+.page-heading > span .icon { width: 16px }
+
+/* Call brief and daily overview */
+.call {
+  background: linear-gradient(90deg, #ecf5ff 0%, #ecf5ff 37%, #ecf5ffde 46%, #ecf5ff00 68%),
+    url(assets/lake.svg) right center / auto 100% no-repeat, #ecf5ff;
+  border-color: #d4e5ff; margin-bottom: var(--s24);
+}
+.call-content { padding: 22px 28px 24px; width: min(68%, 720px) }
+.call-label { color: var(--us); font-size: var(--label); font-weight: 630; gap: var(--s8) }
+.call-label .icon { width: 17px; stroke-width: 2.1 }
+.call-label span { background: #d7e7ff; font-size: var(--caption); padding: 2px 9px; border-radius: 20px }
+.call-heading { gap: 14px; margin-top: 11px }
+.call-heading h2 { gap: 9px; font-size: 23px; line-height: 1.32; font-weight: 680; letter-spacing: -.04em }
+.call-heading .brand { width: 26px; height: 26px }
+.call-heading span { color: #485d7c; font-size: var(--label); padding-left: 14px; border-left: 1px solid #bccfe7 }
+.call blockquote { margin-top: 9px; color: #2a405f; font-size: var(--body); font-weight: 480; text-wrap: pretty }
+.call small { gap: 6px; color: #526683; margin: 5px 0 var(--s16) }
+.call small .icon { width: 13px; height: 13px }
+.call .btn { gap: 12px }
+.split { display: grid; align-items: start; grid-template-columns: minmax(0,1fr) clamp(276px, 24vw, 346px); gap: 22px }
+.queue, .specimen, #matches { container: rows / inline-size }
+.section-head { justify-content: space-between; gap: 8px; min-height: 56px; padding: 17px var(--s20) var(--s4) }
+.section-head > .icon { color: var(--muted) }
+label.filter { min-height: 32px; font-size: var(--caption); gap: 6px; padding: 0 9px }
+.filter .icon { width: 15px }
+.resolved { border-top: 1px solid var(--line) }
+summary { cursor: pointer; font-size: var(--label); color: var(--muted); padding: 14px 20px }
+.side-panel .section-head { padding-bottom: var(--s12) }
+.events { padding: 0 10px var(--s12) }
+.event {
+  position: relative; display: grid; grid-template-columns: 14px 1fr auto; gap: 11px;
+  width: 100%; padding: 12px 10px 13px; border-radius: 10px;
+}
+.event:hover, .directory a:hover, #matches a:hover { background: var(--canvas) }
+.event:not(:last-child)::before {
+  content: ""; position: absolute; left: 16px; top: 22px; bottom: -21px;
+  background: var(--line); width: 1px;
+}
+.dot { width: 11px; height: 11px; margin: 4px 0 0 1px; z-index: 1; border-radius: 50%; background: #afbdd4; border: 2px solid white; box-shadow: 0 0 0 1px #d3dce9 }
+.next .dot { background: var(--blue); box-shadow: 0 0 0 3px #dceaff }
+.next small:first-child { color: var(--blue); font-weight: 590 }
+.event strong { display: block; margin: 3px 0 1px; font-weight: 600 }
+.event > .icon { color: #8593ac; width: 16px; margin-top: 1px }
+.topic { display: flex; gap: 11px; padding: 12px var(--s20); font-size: var(--label); cursor: pointer }
+.topic:hover { background: var(--canvas) }
+.topic input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--blue); flex: none; cursor: pointer }
+.topic input:checked + span { text-decoration: line-through; color: var(--muted) }
+.contact { border-top: 1px solid var(--line); padding: var(--s20); gap: 12px; font-weight: 600; margin-top: 12px }
+.contact .brand, .directory .brand { width: 24px; height: 24px }
+.directory { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s16); margin-bottom: var(--s24) }
+.directory a { display: block; padding: var(--s20); height: 100% }
+.directory h2 { gap: 9px }
+.directory .icon { margin-left: auto; color: var(--muted); width: 16px }
+.directory p { font-size: var(--label); margin: 12px 0 20px }
+.directory small { gap: 7px; color: var(--blue) }
+.directory small .icon { margin: 0; color: inherit }
+
+/* Task and search dialogs */
+body:has(dialog[open]), body:has(#rail.open) { overflow: hidden }
+dialog::backdrop, #scrim { background: #14203c57 }
+#scrim { position: fixed; inset: 0; z-index: 2 }
+dialog {
+  padding: var(--s24); border: 0; width: min(460px, calc(100% - 24px));
+  max-width: none; max-height: 90dvh; border-radius: var(--radius); color: var(--ink);
+  box-shadow: 0 12px 90px #081c4626;
+}
+.dialog-head { gap: 10px; margin-bottom: 16px; font-weight: 610 }
+.dialog-head .btn { margin-left: auto }
+.task h2 { font-size: var(--title); line-height: 1.3; margin-bottom: 12px }
+dl { display: grid; grid-template-columns: 26% 1fr; gap: 14px; border-block: 1px solid var(--line); margin-block: 20px; padding-block: 20px }
+dt { color: var(--muted) }
+dd { gap: 7px }
+.task p { color: #455169; margin: 16px 0 }
+.actions { margin-top: var(--s24); justify-content: space-between; gap: 10px; flex-wrap: wrap }
+textarea { width: 100%; height: 55vh; line-height: 1.5; font: inherit }
+.finder { width: min(620px, calc(100% - 24px)); margin-top: 8vh; max-height: 84dvh }
+#matches { margin-top: 10px; max-height: 55dvh; overflow-y: auto }
+#matches a { padding: 12px; gap: 10px; font-weight: 570 }
+#matches a small { margin-left: auto }
+#matches a .icon { width: 15px; color: var(--muted) }
+#notice:not(:empty) {
+  padding: 12px 20px; background: var(--ink); color: white; border-radius: 12px;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: var(--label);
+  width: max-content; max-width: 90%; pointer-events: none; z-index: 5;
+}
+
+/* Design system specimens */
+.intro { margin-top: -12px; color: var(--muted) }
+main > h2 { margin: var(--s32) 0 14px; font-size: var(--title) }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px,1fr)); padding: var(--s20); gap: var(--s16); font-size: var(--caption) }
+.paint { height: 58px; border: 1px solid #16254114; border-radius: 9px; margin-bottom: 9px }
+.samples { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); margin-top: var(--s16) }
+.spec { padding: var(--s20) }
+.spec > h3 { margin-bottom: var(--s16) }
+.specimen { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.specimen .row { border: 1px solid var(--line); border-radius: 12px }
+.specimen .tabs, .specimen p, .ruler { width: 100% }
+.example { width: 100%; padding: var(--s16); background: var(--canvas) }
+.example p, .specimen > p { font-size: var(--label); color: var(--muted) }
+.ruler { display: flex; align-items: center; justify-content: space-between }
+.ruler span:empty { height: 12px; border-radius: 2px; background: var(--blue) }
+
+@media (min-width: 1540px) {
+  .call { background-size: 100% 100%, 69% auto, auto }
+}
+@media (max-width: 1180px) {
+  :root { --rail: 204px; --gutter: 22px }
+  #rail { padding: 0 10px }
+  .split { grid-template-columns: minmax(0,1fr) 254px; gap: 16px }
+  .call-content { padding: 20px; width: 65% }
+  .call { background-position: center, right -85px center }
+  .directory { gap: 10px }
+  .directory a { padding: 14px }
+}
+@media (max-width: 930px) {
+  :root { --rail: 0px }
+  #rail { display: none; width: 238px; padding: 0 16px }
+  #rail.open { display: flex }
+  [data-menu], [data-close-nav] { display: inline-flex }
+  #top { gap: 10px; height: 60px }
+  [data-menu] { margin-left: -9px }
+  .split { grid-template-columns: 1fr }
+  .events { display: grid; grid-template-columns: 1fr 1fr }
+  .event::before { display: none }
+  .crumb a, .crumb a + .icon, .role-picker > span { display: none }
+  main { padding-top: 24px }
+}
+@media (max-width: 740px) {
+  :root { --gutter: 16px }
+  .search-open { width: 36px; justify-content: center; padding: 0; background: transparent; border: none }
+  .search-open .icon { width: 19px; height: 19px }
+  .search-open span, kbd { display: none }
+  .call-content { width: 78%; padding: 18px }
+  .call { background-position: center, right -155px center; background-image: linear-gradient(90deg,#ecf5ff 28%,#ecf5ffe6 54%,#ecf5ff00 86%),url(assets/lake.svg) }
+  .directory, .samples { grid-template-columns: 1fr }
+  .directory p { margin: 6px 0 }
+  .page-heading { margin-bottom: 16px }
+  .page-heading h1 { font-size: 24px }
+  .page-heading span { font-size: 12px }
+  .spec { padding: var(--s16) }
+  .field input { font-size: 16px }
+}
+@media (max-width: 590px) {
+  main { padding-top: 20px }
+  .page-heading { flex-wrap: wrap; gap: 6px }
+  .page-heading > span { width: 100%; gap: 6px }
+  .page-heading > span .icon { width: 14px }
+  .call {
+    background-image: linear-gradient(180deg,#ecf5ff 0%,#ecf5ff 45%,#ecf5ffeb 56%,#ecf5ff00 83%),
+      url(assets/lake.svg);
+    background-size: 100% 100%, auto 64%;
+    background-position: center, right -30px bottom;
+    margin-bottom: 16px;
+  }
+  .call-content { width: 100%; padding: 16px 16px 96px }
+  .call-heading { margin-top: 9px; flex-wrap: wrap; gap: 4px 10px }
+  .call-heading h2 { font-size: 19px; gap: 6px }
+  .call-heading .brand { width: 21px; height: 21px }
+  .call-heading span { font-size: 12px; padding: 0; border: 0 }
+  .call small { font-size: 11px; margin-bottom: 12px }
+  .call blockquote { margin-top: 8px; font-size: 13px }
+  .call .btn { min-height: 40px }
+  .events { display: block }
+  .event::before { display: block }
+  .section-head { padding: 12px 14px 0; min-height: 47px }
+  .section-head h2 { font-size: 16px }
+  .side-panel .section-head { padding-bottom: 4px }
+  .page-heading .brand { width: 25px; height: 25px }
+  .page-heading h1 { font-size: 23px; gap: 6px }
+  .page-heading .btn { font-size: 12px; gap: 5px }
+  dialog { padding: 16px }
+  .role-picker label { padding: 0 8px; font-size: 12px; gap: 5px }
+  .crumb { font-size: 13px; overflow: hidden; text-overflow: ellipsis; display: block }
+  .crumb .icon { display: none }
+  .directory { margin-bottom: 16px }
+  .intro { margin-top: 0 }
+}
+@media (max-width: 385px) {
+  :root { --gutter: 12px }
+  #top { gap: 4px }
+  .role-picker label .icon:first-child, .filter .icon:first-child { display: none }
+  .call-heading span { width: 100% }
+  .page-heading h1 { font-size: 21px }
+  .call small { font-size: 10.5px; gap: 3px }
+  .call small .icon { display: none }
+  .section-head { padding-inline: 11px }
+  .section-head h2 { font-size: 15px }
+  .actions .btn { flex: 1 }
+}
